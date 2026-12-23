@@ -1,0 +1,10 @@
+services:
+  compass:
+    build: .
+    restart: unless-stopped
+    ports: ["7860:7860"]
+    environment:
+      COMPASS_PASSWORD: ${COMPASS_PASSWORD:?ilk parolayi belirleyin}
+    volumes:
+      - ./veri:/data
+      - ${DOSYALAR:-./dosyalar}:/srv/files
